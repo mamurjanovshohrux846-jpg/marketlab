@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pricing analysis · MarketLab</title>
+  <meta name="description" content="Study Business and Economics with 32 lessons, worked examples, practice questions and an interactive pricing model.">
+  <meta name="theme-color" content="#101e31">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="Inter_700Bold.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="model.js" defer></script>
+  <script src="topics.js" defer></script>
+  <script src="study.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#simulator" aria-label="MarketLab home"><img src="mark.svg" width="32" height="32" alt="">MarketLab</a>
+      <nav aria-label="Main navigation">
+        <a href="#simulator" data-page="simulator" aria-current="page">Analysis</a>
+        <a href="#lessons" data-page="lessons">Lessons<span class="navcount" aria-hidden="true">32</span></a>
+        <a href="#practice" data-page="practice">Practice</a>
+      </nav>
+      <div class="utilities">
+        <button data-action="formulas" class="formulas" aria-label="Formula sheet"><i data-icon="function"></i><span>Formula sheet</span></button>
+        <button class="avatar" aria-label="My study progress" title="My study progress" data-action="profile">SM</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="simulator" class="page" aria-labelledby="sim-title">
+      <div class="section-title head">
+        <div><h1 id="sim-title">Pricing analysis</h1>
+        <p>Compare how price and cost changes affect monthly sales and profit.</p></div>
+        <div class="toolbar">
+          <label class="industry"><i data-icon="office"></i>
+            <select id="industry" aria-label="Industry scenario">
+              <option value="retail">Apparel retail</option>
+              <option value="electronics">Electronics</option>
+              <option value="hospitality">Food service</option>
+            </select><i data-icon="down"></i>
+          </label>
+          <button id="export" class="primary"><i data-icon="download"></i>Export CSV</button>
+        </div>
+      </div>
+      <div id="metrics" class="panel metrics" aria-live="polite" aria-label="Monthly projections"></div>
+      <div class="dashboard">
+        <section class="panel controls" aria-labelledby="controls-title">
+          <div class="head">
+            <h2 id="controls-title">Model inputs</h2>
+            <button id="reset" class="plain"><i data-icon="reset"></i>Reset</button>
+          </div>
+          <div id="sliders"></div>
+        </section>
+        <section class="panel chart-card" aria-labelledby="chart-title">
+          <div class="head chart-head">
+            <h2 id="chart-title">Demand curve</h2>
+            <div class="tabs" id="chart-tabs" role="group" aria-label="Chart type">
+              <button data-series="demand" aria-pressed="true">Demand</button>
+              <button data-series="revenue" aria-pressed="false">Revenue</button>
+              <button data-series="profit" aria-pressed="false">Profit</button>
+            </div>
+          </div>
+          <div class="legend"><span>Scenario</span><span>Base case</span></div>
+          <div id="chart" role="img" aria-label="Demand curve">
+            <svg id="plot" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="tag" aria-hidden="true"></div>
+          </div>
+          <div class="insight"><i data-icon="info"></i><span id="insight"></span></div>
+        </section>
+      </div>
+      <section class="panel details" aria-labelledby="detail-title">
+        <div class="head"><h2 id="detail-title">Scenario comparison</h2>
+          <button class="plain" data-action="model"><i data-icon="info"></i>Model assumptions</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Monthly figures</th><th>Base case</th><th>Scenario</th><th>Change</th></tr></thead><tbody id="comparison"></tbody></table></div>
+      </section>
+      <p class="note">Illustrative estimates in Uzbek so‘m (UZS). All changes are measured against the selected industry’s base case.</p>
+    </section>
+    <section class="page" id="lessons" hidden aria-label="Lessons"></section>
+    <section class="page" id="practice" hidden aria-label="Practice"></section>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"><div class="dialog-content"></div></dialog>
+</body>
+</html>
